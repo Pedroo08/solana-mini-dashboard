@@ -158,8 +158,10 @@ export default function SolanaDashboard() {
         setMessage(`Verificando Slot #${currentSlot} (${slotsChecked}/${MAX_SLOTS})...`);
 
         try {
+          // Busca o bloco do slot anterior (currentSlot - 1) para garantir que já esteja 100% indexado no nó RPC
+          const targetSlot = currentSlot > BigInt(1) ? currentSlot - BigInt(1) : currentSlot;
           const blockDetails = await rpc
-            .getBlock(currentSlot, {
+            .getBlock(targetSlot, {
               commitment: 'confirmed',
               maxSupportedTransactionVersion: 0,
               transactionDetails: 'signatures'
