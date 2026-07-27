@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Solana Faucet",
-  description: "Gerador de airdrop para Devnet",
+  title: "Solana Mini Dashboard",
+  description: "Mini Dashboard para Solana Devnet",
 };
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-br">
       {/* A correção vai aqui: suppressHydrationWarning na tag body */}
       <body suppressHydrationWarning className="antialiased">
         {children}
